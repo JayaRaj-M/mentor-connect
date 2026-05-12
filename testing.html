@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Connect - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-image: url('image.png'); /* Use your background image file here */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 400px;
+      width: 100%;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0);
+      border-radius: 8px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      transition: all 0.5s;
+    }
+    .container h1 {
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      color: #333;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .input-group.hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      display: none;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .input-group input:focus {
+      border-color: #3a7bd5;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      color: #ffffff;
+      background-color: #3a7bd5;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s, opacity 0.3s ease, transform 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .login-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+      display: none;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to Mentor Connect</h1>
+
+    <!-- Email Input Group -->
+    <div class="input-group" id="emailGroup">
+      <input type="email" id="email" placeholder="Enter your email" oninput="validateEmail()">
+      <div class="error-message" id="emailError">Please enter a valid email.</div>
+    </div>
+
+    <!-- Password Input Group -->
+    <div class="input-group hidden" id="passwordGroup">
+      <input type="password" id="password" placeholder="Enter your password" oninput="delayedValidatePassword()">
+    </div>
+
+    <!-- Login Button -->
+    <button class="login-btn" id="loginBtn" onclick="login()">Login</button>
+  </div>
+
+  <script>
+    const emailInput = document.getElementById('email');
+    const emailGroup = document.getElementById('emailGroup');
+    const emailError = document.getElementById('emailError');
+    const passwordGroup = document.getElementById('passwordGroup');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('loginBtn');
+    let typingTimer;
+
+    // Email validation
+    function validateEmail() {
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (emailPattern.test(emailInput.value)) {
+        emailError.style.display = 'none';
+        emailGroup.classList.add('hidden'); // Hide email field
+        showPasswordField();
+      } else {
+        emailError.style.display = 'block';
+      }
+    }
+
+    // Show password field
+    function showPasswordField() {
+      passwordGroup.classList.remove('hidden');
+      passwordGroup.style.display = 'block';
+    }
+
+    // Delay hiding password field to allow full input
+    function delayedValidatePassword() {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(validatePassword, 500); // 500ms delay
+    }
+
+    // Validate password and show login button
+    function validatePassword() {
+      if (passwordInput.value) {
+        passwordGroup.classList.add('hidden'); // Hide password field
+        loginBtn.classList.add('visible'); // Show login button
+      } else {
+        loginBtn.classList.remove('visible');
+      }
+    }
+
+    // Simulate login process
+    function login() {
+      alert('Login successful!');
+    }
+  </script>
+</body>
+</html>
